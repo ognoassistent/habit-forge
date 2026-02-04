@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Forge - Gewohnheiten formen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-fire"></i> Habit Forge</h1>
+            <p>Forme deine Gewohnheiten. Tag für Tag.</p>
+            <div class="stats-header">
+                <div class="stat-item">
+                    <span class="stat-value" id="total-habits">0</span>
+                    <span class="stat-label">Gewohnheiten</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="total-checkins">0</span>
+                    <span class="stat-label">Check-ins</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="best-streak">0</span>
+                    <span class="stat-label">Beste Streak</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="add-habit-section">
+                <h2>Neue Gewohnheit</h2>
+                <form id="habit-form">
+                    <input type="text" id="habit-name" placeholder="z.B. Jeden Tag meditieren" required>
+                    <select id="habit-category">
+                        <option value="health">🏥 Gesundheit</option>
+                        <option value="fitness">💪 Fitness</option>
+                        <option value="learning">📚 Lernen</option>
+                        <option value="productivity">⚡ Produktivität</option>
+                        <option value="mindfulness">🧘 Achtsamkeit</option>
+                        <option value="social">👥 Sozial</option>
+                        <option value="creative">🎨 Kreativität</option>
+                        <option value="finance">💰 Finanzen</option>
+                    </select>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i> Hinzufügen
+                    </button>
+                </form>
+            </section>
+
+            <section class="view-toggle">
+                <button class="view-btn active" data-view="today">
+                    <i class="fas fa-calendar-day"></i> Heute
+                </button>
+                <button class="view-btn" data-view="calendar">
+                    <i class="fas fa-calendar-alt"></i> Kalender
+                </button>
+                <button class="view-btn" data-view="stats">
+                    <i class="fas fa-chart-line"></i> Statistiken
+                </button>
+            </section>
+
+            <section id="habits-list" class="habits-list">
+                <!-- Habits werden hier dynamisch eingefügt -->
+            </section>
+
+            <section id="calendar-view" class="calendar-view hidden">
+                <div class="calendar-header">
+                    <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="calendar-month-year"></h3>
+                    <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Kalender wird hier generiert -->
+                </div>
+            </section>
+
+            <section id="stats-view" class="stats-view hidden">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="stat-current-streak">0</span>
+                            <span class="stat-label">Aktuelle Streak</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="stat-best-streak">0</span>
+                            <span class="stat-label">Beste Streak</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="stat-completion-rate">0%</span>
+                            <span class="stat-label">Erfolgsquote</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="stat-total-days">0</span>
+                            <span class="stat-label">Gesamttage</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-section">
+                    <h3>Wochenfortschritt</h3>
+                    <div class="weekly-progress" id="weekly-progress">
+                        <!-- Wochenfortschritt wird hier angezeigt -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>💪 Bleib dran! Jeder Tag zählt.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
